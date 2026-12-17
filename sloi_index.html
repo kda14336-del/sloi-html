@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9ded1">
+<meta name="description" content="СЛОИ — салон красоты в Саратове. Окрашивание, стрижки, маникюр и визаж. Московская, 39.">
+<title>СЛОИ — салон красоты в Саратове</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#eee3d7; --cream:#f5ece2; --sand:#dfcbb6; --brown:#36271c;
+  --muted:#766352; --gold:#9d7548;
+  --serif:'Cormorant Garamond',serif; --sans:'Montserrat',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--brown);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.container{width:min(1380px,calc(100% - 100px));margin:auto}
+.hero{
+ min-height:650px;height:min(850px,92vh);position:relative;display:flex;flex-direction:column;
+ background:linear-gradient(90deg,rgba(231,216,199,.98) 0%,rgba(231,216,199,.93) 35%,rgba(231,216,199,.30) 62%,rgba(40,27,18,.04) 100%),
+ url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2000&q=90') center 38%/cover no-repeat;
+}
+header{position:relative;z-index:5;padding:27px 0}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;flex-direction:column;line-height:1}
+.logo-main{font-family:var(--serif);font-size:42px;letter-spacing:.08em;font-weight:400}
+.logo-sub{font-size:8px;letter-spacing:.38em;margin-top:5px;text-align:center}
+nav ul{list-style:none;display:flex;gap:43px}
+nav a{font-size:12px;transition:opacity .3s}
+nav a:hover{opacity:.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border:none;cursor:pointer;border-radius:60px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(67,43,23,.2)}
+.btn-outline{padding:11px 23px;border:1px solid rgba(54,39,28,.5);background:rgba(255,255,255,.18);font-size:12px;backdrop-filter:blur(10px)}
+.btn-outline:hover{background:var(--brown);color:white}
+.btn-primary{background:linear-gradient(110deg,#bd976b,#89613b 65%,#5e4026);color:white;padding:17px 35px;font-size:13px;box-shadow:0 8px 22px rgba(88,60,35,.2)}
+.btn-primary svg{transition:transform .3s}
+.btn-primary:hover svg{transform:translateX(5px)}
+.hero-content{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:35px;position:relative;z-index:2}
+.hero-title{font-family:var(--serif);font-size:clamp(95px,13vw,170px);font-weight:400;line-height:.85;letter-spacing:.035em}
+.hero-subtitle{font-size:13px;letter-spacing:.65em;margin:22px 0 40px 8px}
+.hero-tagline{font-family:var(--serif);font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:25px}
+.hero-line{width:75px;height:1px;background:var(--gold);margin-bottom:25px}
+.hero-location{display:flex;align-items:center;gap:10px;margin-top:25px;font-size:12px;color:var(--muted)}
+section:not(.hero){scroll-margin-top:25px}
+.section-heading{display:flex;align-items:center;gap:28px;margin-bottom:32px}
+.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,52px);line-height:1;white-space:nowrap}
+.section-line{height:1px;flex:1;background:rgba(54,39,28,.2)}
+.services{padding:65px 0 80px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.service-card{height:350px;position:relative;border-radius:11px;overflow:hidden;background:#c8ad91;display:block}
+.service-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.service-card:hover img{transform:scale(1.08)}
+.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(32,22,15,.7));transition:background .3s}
+.service-info{position:absolute;z-index:2;bottom:19px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;color:white;font-size:14px}
+.service-arrow{font-size:23px;transition:transform .3s}
+.service-card:hover .service-arrow{transform:translateX(6px)}
+.about{padding:20px 0 85px}
+.about-grid{display:grid;grid-template-columns:.83fr 1.5fr;align-items:center;gap:55px}
+.about-text .section-heading{margin-bottom:25px}
+.about-text p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px;max-width:390px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);margin-top:38px}
+.feature-item{text-align:center;border-right:1px solid rgba(54,39,28,.18);padding:0 9px}
+.feature-item:last-child{border:0}
+.feature-icon{width:30px;height:30px;stroke:var(--brown);fill:none;stroke-width:1.3;margin-bottom:10px}
+.feature-title{display:block;font-size:10px;line-height:1.5;color:var(--muted)}
+.about-image{height:470px;overflow:hidden;border-radius:12px;position:relative}
+.about-image img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.about-image:hover img{transform:scale(1.035)}
+.cta-banner{
+ position:relative;text-align:center;padding:105px 20px;overflow:hidden;
+ background:linear-gradient(rgba(225,207,187,.66),rgba(225,207,187,.76)),
+ url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1800&q=85') center 55%/cover no-repeat;
+}
+.cta-title{font-family:var(--serif);font-size:clamp(35px,5vw,55px);font-weight:400;line-height:1.1;margin-bottom:25px}
+.cta-subtitle{font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:30px}
+footer{padding:30px 0;background:#e2d4c5;border-top:1px solid rgba(54,39,28,.1)}
+.footer-wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.footer-info{display:flex;align-items:center;gap:25px;font-size:11px;color:var(--muted)}
+.footer-sep{width:1px;height:23px;background:rgba(54,39,28,.25)}
+.social-links{display:flex;gap:12px}
+.social-btn{display:flex;align-items:center;justify-content:center;width:43px;height:43px;border:1px solid rgba(54,39,28,.4);border-radius:50%;transition:all .3s}
+.social-btn:hover{background:var(--brown);color:white;transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:950px){
+ .container{width:calc(100% - 48px)} .hero{min-height:650px;height:85vh}
+ nav ul{gap:20px} .services-grid{grid-template-columns:repeat(2,1fr)}
+ .service-card{height:340px} .about-grid{grid-template-columns:1fr;gap:35px}
+ .about-text p{max-width:600px} .about-image{height:420px} .footer-wrap{flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .container{width:calc(100% - 36px)}
+ .hero{height:760px;min-height:650px;max-height:90svh;background:linear-gradient(90deg,rgba(231,216,199,.96) 0%,rgba(231,216,199,.83) 44%,rgba(231,216,199,.12) 100%),url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1100&q=85') 62% center/cover no-repeat}
+ header{padding:22px 0} .logo-main{font-size:33px} .logo-sub{font-size:7px}
+ nav{display:none} .btn-outline{padding:10px 14px;font-size:10px}
+ .hero-content{padding-bottom:30px} .hero-title{font-size:clamp(90px,24vw,125px)}
+ .hero-subtitle{font-size:10px;letter-spacing:.45em;margin:17px 0 35px 5px}
+ .hero-tagline{font-size:29px} .hero-location{font-size:11px}
+ .services{padding:55px 0 60px} .section-heading{gap:16px;margin-bottom:23px}
+ .section-title{font-size:38px} .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .service-card{height:250px;border-radius:9px}
+ .service-info{left:12px;right:12px;bottom:13px;font-size:11px}
+ .service-arrow{font-size:19px} .about{padding:15px 0 55px}
+ .about-grid{gap:25px} .about-text p{font-size:13px}
+ .features{margin-top:28px} .feature-title{font-size:9px}
+ .about-image{height:280px;border-radius:9px} .cta-banner{padding:75px 15px}
+ .cta-title{font-size:36px} .cta-subtitle{font-size:11px}
+ .footer-wrap{flex-direction:column;align-items:flex-start}
+ .footer-info{flex-direction:column;align-items:flex-start;gap:10px}
+ .footer-sep{display:none} .social-links{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+ <header><div class="container nav-wrap">
+  <a href="#home" class="logo" aria-label="СЛОИ — главная"><span class="logo-main">СЛОИ</span><span class="logo-sub">САЛОН КРАСОТЫ</span></a>
+  <nav><ul><li><a href="#services">Услуги</a></li><li><a href="#about">О салоне</a></li><li><a href="#contacts">Контакты</a></li></ul></nav>
+  <a class="btn btn-outline" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer">
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Записаться
+  </a>
+ </div></header>
+ <div class="container hero-content">
+  <h1 class="hero-title">СЛОИ</h1><div class="hero-subtitle">САЛОН КРАСОТЫ</div>
+  <p class="hero-tagline">Красота в деталях.<br>Стиль в слоях.</p><div class="hero-line"></div>
+  <a class="btn btn-primary" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer">
+   Записаться <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+  <div class="hero-location"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Саратов, Московская 39</div>
+ </div>
+</section>
+
+<section class="services" id="services"><div class="container">
+ <div class="section-heading reveal"><h2 class="section-title">Наши услуги</h2><div class="section-line"></div></div>
+ <div class="services-grid">
+  <a class="service-card reveal" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=85" alt="Профессиональное окрашивание волос" loading="lazy"><div class="service-info"><span>Окрашивание</span><span class="service-arrow">⟶</span></div></a>
+  <a class="service-card reveal" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=85" alt="Женские стрижки" loading="lazy"><div class="service-info"><span>Стрижки</span><span class="service-arrow">⟶</span></div></a>
+  <a class="service-card reveal" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="Маникюр" loading="lazy"><div class="service-info"><span>Маникюр</span><span class="service-arrow">⟶</span></div></a>
+  <a class="service-card reveal" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85" alt="Профессиональный визаж" loading="lazy"><div class="service-info"><span>Визаж</span><span class="service-arrow">⟶</span></div></a>
+ </div>
+</div></section>
+
+<section class="about" id="about"><div class="container about-grid">
+ <div class="about-text reveal">
+  <div class="section-heading"><h2 class="section-title">О салоне</h2><div class="section-line"></div></div>
+  <p>СЛОИ — это пространство, где забота о себе становится ритуалом.</p>
+  <p>Современный интерьер, профессиональные мастера и атмосфера, в которую хочется возвращаться.</p>
+  <div class="features">
+   <div class="feature-item"><svg class="feature-icon" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg><span class="feature-title">Премиум<br>качество</span></div>
+   <div class="feature-item"><svg class="feature-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="feature-title">Индивидуальный<br>подход</span></div>
+   <div class="feature-item"><svg class="feature-icon" viewBox="0 0 24 24"><path d="M12 3c-2 3-5 5-5 9a5 5 0 0 0 10 0c0-4-3-6-5-9z"/><path d="M12 21c-4 0-7-2-8-5 2 1 4 1 6 0"/></svg><span class="feature-title">Комфортная<br>атмосфера</span></div>
+  </div>
+ </div>
+ <div class="about-image reveal"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1500&q=90" alt="Интерьер салона красоты СЛОИ" loading="lazy"></div>
+</div></section>
+
+<section class="cta-banner"><div class="container reveal">
+ <h2 class="cta-title">Время уделить внимание себе</h2><p class="cta-subtitle">Ваш стиль начинается здесь</p>
+ <a class="btn btn-primary" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer">Записаться
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ </a>
+</div></section>
+
+<footer id="contacts"><div class="container footer-wrap">
+ <a href="#home" class="logo"><span class="logo-main" style="font-size:34px">СЛОИ</span><span class="logo-sub">САЛОН КРАСОТЫ</span></a>
+ <div class="footer-info"><span>⌖ &nbsp; Саратов, Московская 39</span><div class="footer-sep"></div><span>ИП Кочеткова Дарья Андреевна</span></div>
+ <div class="social-links">
+  <a class="social-btn" href="https://www.instagram.com/daria_haiir" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="social-btn" href="https://t.me/sloi_beauty_booking_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+ </div>
+</div></footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+ });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
+</script>
+</body>
+</html>
